@@ -40,7 +40,7 @@ export default function LoginScreen() {
     };
 }
     return (
-        <Ke
+        <View
             style={styles.container}
             behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         >
@@ -96,9 +96,8 @@ export default function LoginScreen() {
        💡 Dica: se não tiver conta, crie uma nova!
     </Text>
     </View>
-    </KeyboardAvoidingView>
+   
     );
-
 
     const styles = StyleSheet.create({
     container: {
@@ -108,4 +107,73 @@ export default function LoginScreen() {
     content: {
         flex: 1,
         justifyContent: 'center',
-    });
+        padding: 20,
+    },
+    emoji: {
+        fontSize: 60,
+        textAlign: 'center',
+        marginBottom: 20,
+    },
+    title: {
+        fontSize: 32,
+        fontWeight: 'bold',
+        color: '#333',
+        marginBottom: 8,
+        textAlign: 'center',
+    },
+    subtitle: {
+        fontSize: 16,
+        color: '#666',
+        marginBottom: 40,
+        textAlign: 'center',
+    },
+    input: {
+        backgroundColor: '#fff',
+        borderRadius: 8,
+        padding: 15,
+        marginBottom: 15,
+        fontSize: 16,
+        borderWidth: 1,
+        borderColor: '#ddd',
+    },
+    button: {
+        backgroundColor: '#007AFF',
+        borderRadius: 8,
+        padding: 15,
+        alignItems: 'center',
+        marginTop: 10,
+        minHeight: 50,
+        justifyContent: 'center',
+    },
+    buttonDisabled: {
+        opacity: 0.6,
+    },
+    buttonText: {
+        color: '#fff',
+        fontSize: 16,
+        fontWeight: 'bold',
+    },
+    registerContainer: {
+        flexDirection: 'row',
+        justifyContent: 'center',
+        marginTop: 20,
+        alignItems: 'center',
+    },
+    registerText: {
+        color: '#666',
+        fontSize: 14,
+    },
+    registerLink: {
+        color: '#007AFF',
+        fontSize: 14,
+        fontWeight: 'bold',
+    },
+    infoText: {
+        marginTop: 30,
+        textAlign: 'center',
+        color: '#888',
+        fontSize: 14,
+        paddingHorizontal: 20,
+    },
+});
+// fim do arquivo
