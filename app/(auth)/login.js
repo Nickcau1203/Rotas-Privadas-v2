@@ -1,108 +1,67 @@
-import React, { useState } from 'react';
-import { 
-    View, 
-    Text,
-    TextInput,
-    TouchableOpacity,
-    StyleSheet,
-    Alert,
-    KeyboardAvoidingView,
-    Platform,
-    ActivityIndicator,
-} from 'react-native';
-import { useAuth } from '../../contexts/AuthContext';
-import { Link } from 'expo-router';
+import React, {useState} from 'react'
+import {View, Text, TextInput, TouchableOpacity, StyleSheet, Alert, KeyboardAvoidingView, Platform, ActivityIndicator} from 'react-native'
+import {useAuth} from '../../context/AuthContext'
+import {Link} from 'expo-router'
+import { register } from 'react-native/types_generated/Libraries/Renderer/shims/ReactNativeViewConfigRegistry'
 
 export default function LoginScreen() {
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
-    const [loading, setLoading] = useState(false);
-    const { signIn } = useAuth(); 
-    
-    const handleLogin = async () => {
-        if (!email || !password) {
-            Alert.alert('Erro', 'Preencha todos os campos');
-            return;
-        }
-
-        setLoading(true);
-        try {
-            const result = await signIn(email, password);
-
-            if (!result.success) {
-                Alert.alert('Erro', result.message || 'Falha ao fazer login');
-            }
-        } catch (error) {
-            Alert.alert('Erro', 'Falha ao fazer login');
-        } finally {
-            setLoading(false);
-        }
-    };
+    const [email, setEmail] = useState('')
+    const [password, setPassword] = useState('')
+    const [loading, setLoading] = useState(false)
+    const {signIn} = useAuth()
 }
+
+const handleLogin = async () => {
+    if(!email || !password) {
+        Alert.alert('Error', 'Preencha todos os campos')
+        return
+    }
+
+    setLoading(true);
+    try {
+        const result = await signIn(email, password)
+    } catch (error) {
+        Alert.alert('Error', 'Falha ao fazer login. Verifique suas credenciais.')
+    } finally {
+        setLoading(false);
+    }
+
     return (
-        <View
-            style={styles.container}
-            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        >
+        <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
             <View style={styles.content}>
                 <Text style={styles.emoji}>🔐</Text>
                 <Text style={styles.title}>Bem-vindo!</Text>
-                <Text style={styles.subtitle}>Faça login para continuar</Text>
+                <Text style={styles.subtitle}>Faça login novamente para continuar</Text>
 
-                <TextInput
-                    style={styles.input}
-                    placeholder="Email"
-                    value='email'
-                    value={email}
-                    onChangeText={setEmail}
-                    keyboardType="email-address"
-                    autoCapitalize="none"
-                    autoCorrect={false}
-                    editable={!loading}
-                />
-                <TextInput
-                    style={styles.input}
-                    placeholder="Senha"
-                    value={password}
-                    onChangeText={setPassword}
-                    secureTextEntry
-                    autoCapitalize="none"
-                    editable={!loading}
-                />
+                <TextInput style={styles.input} placeholder="Email" value={email} onChangeText={setEmail} keyboardType="email-address" autoCapitalize="none" editable={!loading}/>
 
-                <TouchableOpacity
-                    style={[styles.button, loading && styles.buttonDisabled]}
-                    onPress={handleLogin}
-                    disabled={loading}
-                >
-                    {loading ? (
-                        <ActivityIndicator color="#FFF" />
-                    ) : (
-                        <Text style={styles.buttonText}>Entrar</Text>
-                    )}
+                <TextInput style={styles.input} placeholder="Senha" value={password} onChangeText={setPassword} secureTextEntry editable={!loading} autoCapitalize='none'/>
+
+                <TouchableOpacity style={[styles.button, loading && styles.buttonDisabled]} onPress={handleLogin} disabled={loading}>
+                    {loading ? <ActivityIndicator color="#fff"/> : <Text style={styles.buttonText}>Entrar</Text>}
                 </TouchableOpacity>
 
                 <View style={styles.registerContainer}>
                     <Text style={styles.registerText}>Não tem conta?</Text>
-                    <Link href="/(auth)/register" asChild>
+                    <Link href="/(auth)/register">
                         <TouchableOpacity disabled={loading}>
-                            <Text style={styles.registerLink}>Cadastre-se</Text>
+                            <Text style={styles.registerLink}>Registre-se</Text>
                         </TouchableOpacity>
                     </Link>
                 </View>
-            </View>
-      
-    <Text style={styles.infoText}>
-       💡 Dica: se não tiver conta, crie uma nova!
-    </Text>
-    </View>
-   
-    );
 
-    const styles = StyleSheet.create({
+                <Text style={styles.infoText}>
+                    💡 Dica: Se não tiver conta, crie uma nova!
+                </Text>
+            </View>
+        </KeyboardAvoidingView>
+    )
+}
+
+const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#f5f5f5',
+        backgroundColor: '#f0f4f8',
     },
     content: {
         flex: 1,
@@ -118,13 +77,13 @@ export default function LoginScreen() {
         fontSize: 32,
         fontWeight: 'bold',
         color: '#333',
-        marginBottom: 8,
+        marginBottom: 10,
         textAlign: 'center',
     },
     subtitle: {
         fontSize: 16,
         color: '#666',
-        marginBottom: 40,
+        marginBottom: 30,
         textAlign: 'center',
     },
     input: {
@@ -137,9 +96,9 @@ export default function LoginScreen() {
         borderColor: '#ddd',
     },
     button: {
-        backgroundColor: '#007AFF',
-        borderRadius: 8,
+        backgroundColor: '#007bff',
         padding: 15,
+        borderRadius: 8,
         alignItems: 'center',
         marginTop: 10,
         minHeight: 50,
@@ -150,30 +109,30 @@ export default function LoginScreen() {
     },
     buttonText: {
         color: '#fff',
-        fontSize: 16,
+        fontSize: 18,
         fontWeight: 'bold',
     },
     registerContainer: {
         flexDirection: 'row',
         justifyContent: 'center',
-        marginTop: 20,
         alignItems: 'center',
+        marginTop: 20,
     },
     registerText: {
         color: '#666',
-        fontSize: 14,
+        fontSize: 16,
     },
     registerLink: {
-        color: '#007AFF',
-        fontSize: 14,
-        fontWeight: 'bold',
+        color: '#007bff',
+        fontSize: 16,
+        marginLeft: 5,
     },
     infoText: {
-        marginTop: 30,
         textAlign: 'center',
-        color: '#888',
+        color: '#999',
+        marginTop: 30,
+        fontStyle: 'italic',
         fontSize: 14,
         paddingHorizontal: 20,
-    },
-});
-// fim do arquivo
+    }
+})
